@@ -277,8 +277,6 @@ class NepaliDateConverter:
             ValueError: If the year of either date is out of the allowed Nepali year range.
         """
         return NepaliCalendarModel.nepali_days_in_between(start_date, end_date)
-    
-    from datetime import date
 
     @staticmethod
     def get_english_days_in_between(start_date: int, end_date: int) -> int:
