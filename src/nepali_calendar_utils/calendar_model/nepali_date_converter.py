@@ -269,12 +269,11 @@ class NepaliDateConverter:
             end_date (SimpleDate): The ending date in the Nepali calendar.
 
         Returns:
-            int: The number of days between the two dates.
-                - Throws an exception if the year is not in the range defined by NepaliDatePickerDefaults.NepaliYearRange.
-                - Returns -1 if either date is invalid.
+            int: The number of days between the two dates, negative when the end date comes first.
 
         Raises:
-            ValueError: If the year of either date is out of the allowed Nepali year range.
+            ValueError: If either date is not a valid Bikram Sambat date or its year falls outside
+                NepaliCalendarDefaults.NepaliYearRange.
         """
         return NepaliCalendarModel.nepali_days_in_between(start_date, end_date)
 
@@ -381,7 +380,7 @@ class NepaliDateConverter:
         Args:
             day_of_week (int): Day of the week (1-7).
             format (str): Format of the name (SHORT, MEDIUM, FULL).
-            language (NepaliDatePickerLang): Language for the weekday name.
+            language (NepaliCalendarUtilsLang): Language for the weekday name.
 
         Returns:
             str: Weekday name.
@@ -407,7 +406,7 @@ class NepaliDateConverter:
         Args:
             month (int): Month of the year (1-12).
             format (str): Format of the name (SHORT, FULL).
-            language (NepaliDatePickerLang): Language for the month name.
+            language (NepaliCalendarUtilsLang): Language for the month name.
 
         Returns:
             str: Month name.
@@ -428,7 +427,7 @@ class NepaliDateConverter:
         Args:
             month (int): Month of the year (1-12).
             format (str): Format of the name (SHORT, FULL).
-            language (NepaliDatePickerLang): Language for the month name.
+            language (NepaliCalendarUtilsLang): Language for the month name.
 
         Returns:
             str: Month name.
@@ -511,8 +510,8 @@ class NepaliDateConverter:
         Example:
             nepali_date = SimpleDate(2081, 5, 24)  # Bikram Sambat date
             time = SimpleTime(14, 30, 15, 0)
-            iso_format = NepaliDateConverter.format_nepali_date_time_to_iso_format(nepali_date, time)
-            print(iso_format)  # Outputs: "2024-09-09T09:00:15Z"
+            iso_format = NepaliDateConverter.format_nepali_datetime_to_iso(nepali_date, time)
+            print(iso_format)  # Outputs: "2024-09-09T08:45:15Z"
         """
         if simple_time is None:
             simple_time = NepaliDateConverter().current_time
@@ -535,8 +534,8 @@ class NepaliDateConverter:
         Example:
             english_date = SimpleDate(2024, 9, 9)
             time = SimpleTime(14, 30, 15, 0)
-            iso_format = NepaliDateConverter.format_english_date_nepali_time_to_iso_format(english_date, time)
-            print(iso_format)  # Outputs: "2024-09-09T09:00:15Z"
+            iso_format = NepaliDateConverter.format_english_date_nepali_time_to_iso(english_date, time)
+            print(iso_format)  # Outputs: "2024-09-09T08:45:15Z"
         """
         if simple_time is None:
             simple_time = NepaliDateConverter().current_time
@@ -616,7 +615,7 @@ class NepaliDateConverter:
             unicode_pattern (str): A string specifying the pattern to use for formatting 
                 the date and time. The pattern supports various placeholders like "HH", "hh", 
                 "mm", "ss", "SSS", "a", etc.
-            language (NepaliDatePickerLang): Specifies the language for formatting the 
+            language (NepaliCalendarUtilsLang): Specifies the language for formatting the 
                 date and time, including number localization and period labels (AM/PM).
 
         Returns:
@@ -668,7 +667,7 @@ class NepaliDateConverter:
             unicode_pattern (str): A string specifying the pattern to use for formatting the date and time. 
                 The pattern supports various placeholders like "yyyy", "MM", "dd", "D", "w", "E", etc.
             calendar (CustomCalendar): A custom calendar object representing the date.
-            language (NepaliDatePickerLang): Specifies the language for formatting, including number and text localization.
+            language (NepaliCalendarUtilsLang): Specifies the language for formatting, including number and text localization.
 
         Returns:
             str: A string representing the formatted date according to the provided Unicode pattern and language preferences.
@@ -695,7 +694,7 @@ class NepaliDateConverter:
             >>> formatted_date = format_english_date_by_unicode_pattern(
             ...     "yyyy-MM-dd EEEE",
             ...     calendar,
-            ...     language=NepaliDatePickerLang.ENGLISH
+            ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
             >>> # formatted_date: "2025-05-14 Tuesday"
         """
@@ -719,8 +718,8 @@ class NepaliDateConverter:
             unicode_pattern (str): A string specifying the pattern to use for formatting the date and time.
                 The pattern supports various placeholders like "yyyy", "MM", "dd", "D", "E", "ee", etc.
             calendar (CustomCalendar): A custom calendar object representing the Nepali date.
-            language (NepaliDatePickerLang, optional): Language preference for formatting.
-                Defaults to NepaliDatePickerLang.NEPALI, which uses Nepali names for months and weekdays.
+            language (NepaliCalendarUtilsLang, optional): Language preference for formatting.
+                Defaults to NepaliCalendarUtilsLang.NEPALI, which uses Nepali names for months and weekdays.
 
         Returns:
             str: A string representing the formatted date and time according to the specified Unicode pattern and language.
@@ -747,7 +746,7 @@ class NepaliDateConverter:
             >>> formatted_date = format_nepali_date_by_unicode_pattern(
             ...     "yyyy-MM-dd EEEE",
             ...     calendar,
-            ...     language=NepaliDatePickerLang.ENGLISH
+            ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
             >>> # formatted_date: "2025-05-14 Tuesday"
         """
@@ -774,8 +773,8 @@ class NepaliDateConverter:
             calendar (CustomCalendar): A custom calendar object representing the date.
             time (SimpleTime, optional): Time information (hour, minute, second, nanosecond).
                 If omitted, the formatted string includes only the date.
-            language (NepaliDatePickerLang, optional): Language preference for formatting.
-                Defaults to NepaliDatePickerLang.ENGLISH, which uses English month and weekday names.
+            language (NepaliCalendarUtilsLang, optional): Language preference for formatting.
+                Defaults to NepaliCalendarUtilsLang.ENGLISH, which uses English month and weekday names.
 
         Returns:
             str: A string representing the formatted date and time based on the Unicode pattern and language.
@@ -849,8 +848,8 @@ class NepaliDateConverter:
             time (SimpleTime, optional): Optional time with hour, minute, second, and nanosecond.
                                         If not provided, only the date is included in the output.
             unicode_pattern (str): A formatting pattern string using placeholders like "yyyy", "MM", "dd", "hh", "mm", etc.
-            language (NepaliDatePickerLang, optional): Language used to localize names like months and weekdays.
-                                            Defaults to NepaliDatePickerLang.NEPALI.
+            language (NepaliCalendarUtilsLang, optional): Language used to localize names like months and weekdays.
+                                            Defaults to NepaliCalendarUtilsLang.NEPALI.
 
         Returns:
             str: A formatted date/time string based on the provided pattern and localization.
@@ -903,7 +902,7 @@ class NepaliDateConverter:
             ...     calendar,
             ...     time,
             ...     "yyyy-MM-dd EEEE hh:mm:ss.SSS a",
-            ...     language=NepaliDatePickerLang.ENGLISH
+            ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
             '2025-05-14 Tuesday 03:30:45.123 PM'
         """
@@ -980,11 +979,11 @@ class NepaliDateConverter:
     @staticmethod
     def localize_number(number: str, lang: NepaliCalendarUtilsLang) -> str:
         """
-        Localizes a number string based on the provided locale.
+        Localizes a number string based on the provided language.
 
         Args:
             number (str): The number to localize.
-            locale (NepaliDatePickerLang): The target locale.
+            lang (NepaliCalendarUtilsLang): The language whose digit script the number is written in.
 
         Returns:
             str: Localized number.
