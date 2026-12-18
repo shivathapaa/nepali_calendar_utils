@@ -2,6 +2,7 @@
 
 import unittest
 
+from nepali_calendar_utils.calendar_model.nepali_calendar_defaults import NepaliCalendarDefaults
 from nepali_calendar_utils.calendar_model.nepali_calendar_model import NepaliCalendarModel
 from nepali_calendar_utils.calendar_model.nepali_date_converter import NepaliDateConverter
 from nepali_calendar_utils.data.custom_calendar import SimpleDate
@@ -141,6 +142,31 @@ class TestDaysInBetween(unittest.TestCase):
         backward = C.get_nepali_days_in_between(end, start)
         self.assertEqual(forward, -backward)
         self.assertGreater(forward, 0)
+
+    def test_a_day_the_month_does_not_have_is_refused(self):
+        # Baisakh 2081 has 31 days, so its 32nd is not a date at either end of the span. It used
+        # to pass the 1 to 32 check and count on into Jestha.
+        self.assertEqual(31, C.get_total_days_in_nepali_month(2081, 1))
+        with self.assertRaises(ValueError):
+            C.get_nepali_days_in_between(SimpleDate(2081, 1, 1), SimpleDate(2081, 1, 32))
+        with self.assertRaises(ValueError):
+            C.get_nepali_days_in_between(SimpleDate(2081, 1, 32), SimpleDate(2081, 2, 1))
+
+    def test_the_32nd_of_a_32_day_month_is_accepted(self):
+        self.assertEqual(32, C.get_total_days_in_nepali_month(2081, 4))
+        self.assertEqual(1, C.get_nepali_days_in_between(SimpleDate(2081, 4, 32), SimpleDate(2081, 5, 1)))
+
+    def test_every_month_accepts_its_last_day_and_refuses_the_day_after(self):
+        # Month lengths come from the conversion table and run 29 to 32 days by year, so every
+        # month of every supported year is held to its own length rather than a sample.
+        for year in NepaliCalendarDefaults.NepaliYearRange:
+            for month in range(1, 13):
+                last_day = C.get_total_days_in_nepali_month(year, month)
+                first, last = SimpleDate(year, month, 1), SimpleDate(year, month, last_day)
+                with self.subTest(year=year, month=month):
+                    self.assertEqual(last_day - 1, C.get_nepali_days_in_between(first, last))
+                    with self.assertRaises(ValueError):
+                        C.get_nepali_days_in_between(first, SimpleDate(year, month, last_day + 1))
 
     def test_nepali_days_between_matches_addition_offset(self):
         # get_nepali_days_in_between must agree with walking that many days forward.

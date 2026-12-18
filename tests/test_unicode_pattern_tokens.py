@@ -95,6 +95,33 @@ class TestUnicodePatternTokens(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertEqual(value, self._time_only(token))
 
+    def test_fractional_seconds_read_the_nanosecond_as_a_nine_digit_fraction(self):
+        # Regression: the S tokens took the leading digits of the bare number, so 5 ms printed
+        # 500 and 123 ns printed 123. Each row is what S, SS, SSS and SSSS must print.
+        expected = {
+            5_000_000: ("0", "00", "005", "0050"),
+            50_000_000: ("0", "05", "050", "0500"),
+            123: ("0", "00", "000", "0000"),
+            0: ("0", "00", "000", "0000"),
+            123_456_789: ("1", "12", "123", "1234"),
+        }
+        for nanosecond, digits in expected.items():
+            time = SimpleTime(hour=14, minute=45, second=15, nanosecond=nanosecond)
+            for token, want in zip(("S", "SS", "SSS", "SSSS"), digits, strict=True):
+                with self.subTest(nanosecond=nanosecond, token=token):
+                    self.assertEqual(
+                        want, NepaliDateConverter.format_time_by_unicode_pattern(token, time, ENGLISH)
+                    )
+
+    def test_fractional_seconds_keep_their_leading_zeros_in_devanagari(self):
+        time = SimpleTime(hour=14, minute=45, second=15, nanosecond=5_000_000)
+        self.assertEqual(
+            "००५",
+            NepaliDateConverter.format_time_by_unicode_pattern(
+                "SSS", time, NepaliCalendarUtilsLang.NEPALI
+            ),
+        )
+
     def test_longer_token_wins_when_a_shorter_one_is_its_prefix(self):
         self.assertEqual("2081", self._nepali_date("yyyy"))
         self.assertEqual("81", self._nepali_date("yy"))
