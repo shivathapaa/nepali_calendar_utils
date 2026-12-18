@@ -565,8 +565,8 @@ class NepaliDateConverter:
 
         Example::
 
-            custom_nepali_dt = get_nepali_date_time_from_iso_format("2024-09-09T09:00:15Z")
-            print(custom_nepali_dt)
+            custom_nepali_dt = NepaliDateConverter.get_nepali_date_time_from_iso_format("2024-09-09T09:00:15Z")
+            print(custom_nepali_dt)  # BS 2081-05-24 at 14:45:15 Nepal time
         """
         return NepaliCalendarModel.get_nepali_date_time_from_iso_format(iso_date_time)
 
@@ -597,8 +597,8 @@ class NepaliDateConverter:
 
         Example::
 
-            custom_english_dt = get_english_date_nepali_time_from_iso_format("2024-09-09T09:00:15Z")
-            print(custom_english_dt)
+            custom_english_dt = NepaliDateConverter.get_english_date_nepali_time_from_iso_format("2024-09-09T09:00:15Z")
+            print(custom_english_dt)  # AD 2024-09-09 at 14:45:15 Nepal time
         """
         return NepaliCalendarModel.get_english_date_nepali_time_from_iso_format(iso_date_time)
         
@@ -642,12 +642,12 @@ class NepaliDateConverter:
 
         Example:
             >>> time = SimpleTime(hour=15, minute=30, second=45, nanosecond=123000000)
-            >>> formatted_time = format_time_by_unicode_pattern(
+            >>> NepaliDateConverter.format_time_by_unicode_pattern(
             ...     time=time,
             ...     unicode_pattern="hh:mm:ss.SSS A",
-            ...     language=language
+            ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
-            >>> # formatted_time: "03:30:45.123 PM"
+            '03:30:45.123 PM'
         """
         calendar_model = NepaliCalendarModel()
         return calendar_model.format_time_by_unicode_pattern(
@@ -692,13 +692,13 @@ class NepaliDateConverter:
             - `e`: Day of the week, no padding (e.g., "2" or "२")
 
         Example:
-            >>> calendar = CustomCalendar(year=2025, month=5, day_of_month=14, day_of_week=3, ...)
-            >>> formatted_date = format_english_date_by_unicode_pattern(
+            >>> calendar = NepaliDateConverter.get_english_calendar(2025, 5, 14)
+            >>> NepaliDateConverter.format_english_date_by_unicode_pattern(
             ...     "yyyy-MM-dd EEEE",
             ...     calendar,
             ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
-            >>> # formatted_date: "2025-05-14 Tuesday"
+            '2025-05-14 Wednesday'
         """
         calendar_model = NepaliCalendarModel()
         return calendar_model.format_english_date_by_unicode_pattern(
@@ -744,13 +744,13 @@ class NepaliDateConverter:
             - `e`: Day of the week, no padding (e.g., "2" or "२")
 
         Example:
-            >>> calendar = CustomCalendar(year=2025, month=5, day_of_month=14, day_of_week=3, ...)
-            >>> formatted_date = format_nepali_date_by_unicode_pattern(
+            >>> calendar = NepaliDateConverter.get_nepali_calendar(2082, 1, 31)
+            >>> NepaliDateConverter.format_nepali_date_by_unicode_pattern(
             ...     "yyyy-MM-dd EEEE",
             ...     calendar,
             ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
-            >>> # formatted_date: "2025-05-14 Tuesday"
+            '2082-01-31 Wednesday'
         """
         calendar_model = NepaliCalendarModel()
         return calendar_model.format_nepali_date_by_unicode_pattern(
@@ -818,15 +818,15 @@ class NepaliDateConverter:
                 - `A`: Uppercase AM/PM or localized form (e.g., "AM" or "साँझ")
 
         Example:
-            >>> calendar = CustomCalendar(year=2025, month=5, day_of_month=14, day_of_week=3, ...)
-        >>> time = SimpleTime(hour=15, minute=30, second=45, nanosecond=123)
-        >>> formatted = format_english_date_time_by_unicode_pattern(
-        ...     "yyyy-MM-dd EEEE hh:mm:ss a",
-        ...     calendar,
-        ...     time
-        ... )
-        >>> # formatted: "2025-05-14 Tuesday 03:30:45 PM"
-    """
+            >>> calendar = NepaliDateConverter.get_english_calendar(2025, 5, 14)
+            >>> time = SimpleTime(hour=15, minute=30, second=45, nanosecond=123)
+            >>> NepaliDateConverter.format_english_date_time_by_unicode_pattern(
+            ...     "yyyy-MM-dd EEEE hh:mm:ss a",
+            ...     calendar,
+            ...     time
+            ... )
+            '2025-05-14 Wednesday 03:30:45 pm'
+        """
         calendar_model = NepaliCalendarModel()
         return calendar_model.format_english_datetime_by_unicode_pattern(
             unicode_pattern=unicode_pattern,
@@ -898,15 +898,15 @@ class NepaliDateConverter:
             - A: Uppercase period (e.g., "AM" or "साँझ")
 
         Example:
-            >>> calendar = CustomCalendar(year=2025, month=5, day_of_month=14, day_of_week=3)
+            >>> calendar = NepaliDateConverter.get_nepali_calendar(2082, 1, 31)
             >>> time = SimpleTime(hour=15, minute=30, second=45, nanosecond=123_000_000)
-            >>> format_nepali_datetime_by_unicode_pattern(
+            >>> NepaliDateConverter.format_nepali_date_time_by_unicode_pattern(
+            ...     "yyyy-MM-dd EEEE hh:mm:ss.SSS a",
             ...     calendar,
             ...     time,
-            ...     "yyyy-MM-dd EEEE hh:mm:ss.SSS a",
             ...     language=NepaliCalendarUtilsLang.ENGLISH
             ... )
-            '2025-05-14 Tuesday 03:30:45.123 PM'
+            '2082-01-31 Wednesday 03:30:45.123 pm'
         """
         calendar_model = NepaliCalendarModel()
         return calendar_model.format_nepali_datetime_by_unicode_pattern(
@@ -1027,7 +1027,7 @@ class NepaliDateConverter:
         For DigitScript.LATIN this is a no-op.
 
         Example:
-            localize_digits("2082/02/14", DigitScript.DEVANAGARI)  # "२०८२/०२/१४"
+            NepaliDateConverter.localize_digits("2082/02/14", DigitScript.DEVANAGARI)  # "२०८२/०२/१४"
         """
         return script.localize(text)
 
@@ -1038,7 +1038,7 @@ class NepaliDateConverter:
         script back to ASCII 0-9. Non-digit characters pass through unchanged.
 
         Example:
-            to_latin_digits("२०८२/०२/१४")  # "2082/02/14"
+            NepaliDateConverter.to_latin_digits("२०८२/०२/१४")  # "2082/02/14"
         """
         return _to_latin_digits(text)
 
