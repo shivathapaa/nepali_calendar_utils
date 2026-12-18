@@ -1,5 +1,7 @@
 [build-system]
-requires = ["hatchling"]
+# 1.27 is the first hatchling whose default core metadata (2.4) carries the license expression
+# below, and releases before 1.26 expect license-files in a different shape.
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -18,7 +20,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Topic :: Utilities",
-    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
