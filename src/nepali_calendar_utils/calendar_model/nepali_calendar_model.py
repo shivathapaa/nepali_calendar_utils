@@ -25,6 +25,9 @@ TIME_FORMAT_TOKENS = (
     "SSSS", "SSS", "SS", "S", "a", "A",
 )
 
+# A nanosecond count is a nine-digit fraction of a second, which the S tokens read from the left.
+_NANOSECOND_DIGITS = 9
+
 
 def _token_regex(tokens):
     """Longest token first, so ``yyyy`` wins over ``yy`` and ``EEEE`` over ``E``. Alternation takes
@@ -459,10 +462,12 @@ class NepaliCalendarModel:
         second = str(time.second)
         second2_digit = second.zfill(2)
 
-        nano_str = str(time.nanosecond)[:1]
-        nano_str2_digit = str(time.nanosecond).zfill(2)[:2]
-        nano_str3_digit = str(time.nanosecond).zfill(3)[:3]
-        nano_str4_digit = str(time.nanosecond).zfill(4)[:4]
+        # Padded to all nine digits before the S tokens take theirs, so 5 ms reads 005, not 500.
+        fraction = str(time.nanosecond).zfill(_NANOSECOND_DIGITS)
+        nano_str = fraction[:1]
+        nano_str2_digit = fraction[:2]
+        nano_str3_digit = fraction[:3]
+        nano_str4_digit = fraction[:4]
         
         calendarModel = NepaliCalendarModel()
 
