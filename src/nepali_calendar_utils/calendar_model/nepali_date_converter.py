@@ -272,8 +272,10 @@ class NepaliDateConverter:
             int: The number of days between the two dates, negative when the end date comes first.
 
         Raises:
-            ValueError: If either date is not a valid Bikram Sambat date or its year falls outside
-                NepaliCalendarDefaults.NepaliYearRange.
+            ValueError: If either date's year falls outside NepaliCalendarDefaults.NepaliYearRange,
+                its month outside 1 to 12, or its day outside 1 to 32. A day the month does not
+                have, such as the 32nd of a 31-day month, is not rejected and counts on into the
+                next month.
         """
         return NepaliCalendarModel.nepali_days_in_between(start_date, end_date)
 
