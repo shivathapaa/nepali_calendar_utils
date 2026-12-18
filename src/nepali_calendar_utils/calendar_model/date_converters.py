@@ -277,21 +277,26 @@ class DateConverters:
             return -DateConverters.nepali_days_in_between(end_date, start_date)
 
         if not (
-            DateConverters.is_nepali_calendar_in_conversion_range(
-                start_date.year, start_date.month, start_date.day_of_month
-            )
-            and DateConverters.is_nepali_calendar_in_conversion_range(
-                end_date.year, end_date.month, end_date.day_of_month
-            )
+            DateConverters._is_existing_nepali_date(start_date)
+            and DateConverters._is_existing_nepali_date(end_date)
         ):
             raise ValueError(
-                f"Out of range: Start year {start_date.year} or end year {end_date.year}."
+                f"Out of range: {start_date} or {end_date} is not a date in the supported "
+                f"Bikram Sambat calendar."
             )
 
         start_offset = DateConverters.calculate_day_offset(start_date.year, start_date.year, start_date.month) + start_date.day_of_month
         end_offset = DateConverters.calculate_day_offset(start_date.year, end_date.year, end_date.month) + end_date.day_of_month
 
         return end_offset - start_offset
+
+    @staticmethod
+    def _is_existing_nepali_date(date: SimpleDate) -> bool:
+        # A Bikram Sambat month runs 29 to 32 days depending on the year, so the day is held to
+        # the table's length for that month rather than to the 32 any month could have.
+        if not DateConverters.is_nepali_calendar_in_conversion_range(date.year, date.month, date.day_of_month):
+            return False
+        return date.day_of_month <= DateConverters._supported_nepali_days_in_month_array(date.year)[date.month]
 
     @staticmethod
     def get_custom_calendar_using_day_month_year(year: int, month: int, day_of_month: int, adjust_month: bool) -> CustomCalendar:
