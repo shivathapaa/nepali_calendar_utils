@@ -1,8 +1,11 @@
 import datetime as real_datetime
+import inspect
+import typing
 import unittest
 from unittest import mock
 
 from nepali_calendar_utils.data.custom_calendar import SimpleDate
+from nepali_calendar_utils.data.nepali_date_locale import NepaliCalendarUtilsLang
 from nepali_calendar_utils.calendar_model.nepali_calendar_model import NepaliCalendarModel
 from nepali_calendar_utils.calendar_model.nepali_date_converter import NepaliDateConverter
 from nepali_calendar_utils.calendar_model.date_converters import DateConverters
@@ -89,6 +92,42 @@ class TestClearErrors(unittest.TestCase):
     def test_month_calendar_bad_month(self):
         with self.assertRaises(ValueError):
             NepaliDateConverter.get_nepali_month_calendar(2081, 0)
+
+
+class TestConverterSurface(unittest.TestCase):
+    """Regression: a class-level import exposed datetime.date as NepaliDateConverter.date, and
+    several signatures named a type their argument never takes."""
+
+    def test_the_converter_does_not_expose_the_standard_date_class(self):
+        self.assertFalse(
+            "date" in vars(NepaliDateConverter),
+            "NepaliDateConverter.date is datetime.date, leaked from an import inside the class body",
+        )
+
+    def test_arguments_are_annotated_with_the_types_they_take(self):
+        days_in_between = typing.get_type_hints(NepaliDateConverter.get_english_days_in_between)
+        self.assertEqual(SimpleDate, days_in_between["start_date"])
+        self.assertEqual(SimpleDate, days_in_between["end_date"])
+
+        unicode_pattern = typing.get_type_hints(NepaliDateConverter.format_nepali_date_by_unicode_pattern)
+        self.assertEqual(NepaliCalendarUtilsLang, unicode_pattern["language"])
+
+    def test_a_parameter_defaulting_to_none_is_annotated_as_optional(self):
+        checked = 0
+        for owner in (NepaliDateConverter, NepaliCalendarModel):
+            for name, member in vars(owner).items():
+                function = getattr(member, "__func__", member)
+                if name.startswith("_") or not inspect.isfunction(function):
+                    continue
+                hints = typing.get_type_hints(function)
+                for parameter in inspect.signature(function).parameters.values():
+                    if parameter.default is None and parameter.name in hints:
+                        checked += 1
+                        with self.subTest(member=f"{owner.__name__}.{name}", parameter=parameter.name):
+                            self.assertIn(type(None), typing.get_args(hints[parameter.name]))
+
+        # Counted so a walk that stops finding members cannot pass by checking nothing.
+        self.assertGreaterEqual(checked, 6)
 
 
 if __name__ == "__main__":
