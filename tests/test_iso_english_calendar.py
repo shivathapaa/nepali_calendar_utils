@@ -87,7 +87,7 @@ class TestIsoEnglishCalendar(unittest.TestCase):
         self.assertEqual((0, 45), (result.simple_time.hour, result.simple_time.minute))
 
     def test_invalid_string_raises(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValueError):
             NepaliDateConverter.get_english_date_nepali_time_from_iso_format("not-an-iso-date")
 
 

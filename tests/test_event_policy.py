@@ -6,7 +6,6 @@ import unittest
 from nepali_calendar_utils.calendar_model.nepali_calendar_defaults import NepaliCalendarDefaults
 from nepali_calendar_utils.calendar_model.nepali_date_converter import NepaliDateConverter
 from nepali_calendar_utils.data.custom_calendar import SimpleDate
-from nepali_calendar_utils.nepali_selectable_dates import NepaliSelectableDates
 from nepali_calendar_utils.event import (
     NepaliCalendarEvent,
     NepaliCalendarPolicy,

@@ -806,7 +806,6 @@ class TestNepaliDateConverter(unittest.TestCase):
         )
 
         day_in_nepali = NepaliDateConverter.convert_to_nepali_number(str(custom_calendar.day_of_month))
-        month_in_nepali = NepaliDateConverter.convert_to_nepali_number(str(custom_calendar.month))
         year_in_nepali = NepaliDateConverter.localize_number(str(custom_calendar.year), NepaliCalendarUtilsLang.NEPALI)
 
         english_locale = NepaliDateLocale()
@@ -815,6 +814,12 @@ class TestNepaliDateConverter(unittest.TestCase):
         to_test_formatted_date_in_english = NepaliDateConverter.format_nepali_date_from_calendar(custom_calendar, english_locale)
 
         self.assertEqual(correct_formatted_date_in_english, to_test_formatted_date_in_english)
+
+        full_english_locale = NepaliDateLocale(date_format=NepaliDateFormatStyle.FULL)
+        correct_full_english_formatted_date = f"{week_day_name_in_english}, {month_name_in_english} {custom_calendar.day_of_month}, {custom_calendar.year}"
+        to_test_full_english_formatted_date = NepaliDateConverter.format_nepali_date_from_calendar(custom_calendar, full_english_locale)
+
+        self.assertEqual(correct_full_english_formatted_date, to_test_full_english_formatted_date)
 
         full_nepali_locale = NepaliDateLocale(
             language=NepaliCalendarUtilsLang.NEPALI,
@@ -919,7 +924,6 @@ class TestNepaliDateConverter(unittest.TestCase):
         )
 
         day_in_nepali = NepaliDateConverter.convert_to_nepali_number(str(custom_calendar.day_of_month))
-        month_in_nepali = NepaliDateConverter.convert_to_nepali_number(str(custom_calendar.month))
         year_in_nepali = NepaliDateConverter.localize_number(str(custom_calendar.year), NepaliCalendarUtilsLang.NEPALI)
 
         english_locale = NepaliDateLocale()
@@ -928,6 +932,12 @@ class TestNepaliDateConverter(unittest.TestCase):
         to_test_formatted_date_in_english = NepaliDateConverter.format_english_date_from_calendar(custom_calendar, english_locale)
 
         self.assertEqual(correct_formatted_date_in_english, to_test_formatted_date_in_english)
+
+        full_english_locale = NepaliDateLocale(date_format=NepaliDateFormatStyle.FULL)
+        correct_full_english_formatted_date = f"{week_day_name_in_english}, {month_name_in_english} {custom_calendar.day_of_month}, {custom_calendar.year}"
+        to_test_full_english_formatted_date = NepaliDateConverter.format_english_date_from_calendar(custom_calendar, full_english_locale)
+
+        self.assertEqual(correct_full_english_formatted_date, to_test_full_english_formatted_date)
 
         full_nepali_locale = NepaliDateLocale(
             language=NepaliCalendarUtilsLang.NEPALI,
