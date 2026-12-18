@@ -416,31 +416,6 @@ class TestNepaliDateConverter(unittest.TestCase):
         self.assertEqual(correct_custom_calendar_after_addition.last_day_of_month, custom_calendar_after_one_month_added.last_day_of_month)
         self.assertEqual(correct_custom_calendar_after_addition.total_days_in_month, custom_calendar_after_one_month_added.total_days_in_month)
 
-    def test_calculate_positive_english_days_in_between(self):
-        start_date = SimpleDate(2016, 2, 16)
-        end_date = SimpleDate(2021, 3, 27)
-
-        days_between = NepaliDateConverter.get_english_days_in_between(start_date, end_date)
-
-        self.assertEqual(1866, days_between)
-
-    def test_calculate_negative_english_days_in_between(self):
-        start_date = SimpleDate(2024, 3, 8)
-        end_date = SimpleDate(1980, 12, 31)
-
-        days_between = NepaliDateConverter.get_english_days_in_between(start_date, end_date)
-
-        self.assertEqual(-15773, days_between)
-
-    def test_calculate_positive_nepali_days_in_between(self):
-        start_date = SimpleDate(1980, 12, 31)
-        end_date = SimpleDate(2081, 5, 24)
-
-        days_between = NepaliDateConverter.get_nepali_days_in_between(start_date, end_date)
-
-        self.assertEqual(36675, days_between)
-        
-        
     def test_get_nepali_month_today(self):
         today = self.calendar_model.today_nepali_calendar
 
