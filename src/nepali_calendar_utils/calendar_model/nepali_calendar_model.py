@@ -1,5 +1,6 @@
 import re
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 from nepali_calendar_utils.data.custom_calendar import *
 from nepali_calendar_utils.data.nepali_date_locale import *
 from nepali_calendar_utils.data.digit_script import DigitScript, default_digit_script, to_latin_digits
@@ -340,7 +341,7 @@ class NepaliCalendarModel:
         return calendar_model.apply_replacements(unicode_pattern, replacements, _DATE_TOKEN_REGEX)
 
     @staticmethod
-    def format_english_datetime_by_unicode_pattern(unicode_pattern: str, calendar: CustomCalendar, time:SimpleTime=None, language: NepaliCalendarUtilsLang=NepaliCalendarUtilsLang.ENGLISH) -> str:
+    def format_english_datetime_by_unicode_pattern(unicode_pattern: str, calendar: CustomCalendar, time: Optional[SimpleTime] = None, language: NepaliCalendarUtilsLang=NepaliCalendarUtilsLang.ENGLISH) -> str:
         calendar_model = NepaliCalendarModel()
         replacements = calendar_model.get_date_format_replacements(
             calendar=calendar,
@@ -356,7 +357,7 @@ class NepaliCalendarModel:
         )
 
     @staticmethod
-    def format_nepali_datetime_by_unicode_pattern(unicode_pattern: str, calendar: CustomCalendar, time:SimpleTime=None, language: NepaliCalendarUtilsLang=NepaliCalendarUtilsLang.NEPALI) -> str:
+    def format_nepali_datetime_by_unicode_pattern(unicode_pattern: str, calendar: CustomCalendar, time: Optional[SimpleTime] = None, language: NepaliCalendarUtilsLang=NepaliCalendarUtilsLang.NEPALI) -> str:
         calendar_model = NepaliCalendarModel()
         replacements = calendar_model.get_date_format_replacements(
             calendar=calendar,

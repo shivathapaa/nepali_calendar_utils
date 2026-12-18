@@ -279,7 +279,7 @@ class NepaliDateConverter:
         return NepaliCalendarModel.nepali_days_in_between(start_date, end_date)
 
     @staticmethod
-    def get_english_days_in_between(start_date: int, end_date: int) -> int:
+    def get_english_days_in_between(start_date: SimpleDate, end_date: SimpleDate) -> int:
         """
         Calculates the total number of days between two SimpleDate objects in the English calendar.
 
@@ -493,7 +493,7 @@ class NepaliDateConverter:
         return f"{period} {formatted_hour} : {formatted_minute}" if use_12_hour_format else f"{formatted_hour} : {formatted_minute}"
 
     @staticmethod
-    def format_nepali_datetime_to_iso(nepali_date: SimpleDate, simple_time: SimpleTime = None) -> str:
+    def format_nepali_datetime_to_iso(nepali_date: SimpleDate, simple_time: Optional[SimpleTime] = None) -> str:
         """
         Converts a Nepali (Bikram Sambat) date and time to ISO 8601 UTC format.
 
@@ -520,7 +520,7 @@ class NepaliDateConverter:
         return NepaliCalendarModel.format_nepali_date_time_to_iso_format(nepali_date, simple_time)
     
     @staticmethod
-    def format_english_date_nepali_time_to_iso(english_date: SimpleDate, simple_time: SimpleTime = None) -> str:
+    def format_english_date_nepali_time_to_iso(english_date: SimpleDate, simple_time: Optional[SimpleTime] = None) -> str:
         """
         Converts an English (Gregorian) date and time to ISO 8601 UTC format.
 
@@ -710,7 +710,7 @@ class NepaliDateConverter:
     def format_nepali_date_by_unicode_pattern(
         unicode_pattern: str,
         calendar: CustomCalendar,
-        language: NepaliCalendarModel = NepaliCalendarUtilsLang.NEPALI
+        language: NepaliCalendarUtilsLang = NepaliCalendarUtilsLang.NEPALI
     ) -> str:
         """
         Formats a Nepali date based on the specified Unicode pattern and language preferences.
@@ -762,7 +762,7 @@ class NepaliDateConverter:
     def format_english_date_time_by_unicode_pattern(
         unicode_pattern: str,
         calendar: CustomCalendar,
-        time: SimpleTime = None,
+        time: Optional[SimpleTime] = None,
         language: NepaliCalendarUtilsLang = NepaliCalendarUtilsLang.ENGLISH
     ) -> str:
         """
@@ -838,7 +838,7 @@ class NepaliDateConverter:
     def format_nepali_date_time_by_unicode_pattern(
         unicode_pattern: str,
         calendar: CustomCalendar,
-        time: SimpleTime = None,
+        time: Optional[SimpleTime] = None,
         language: NepaliCalendarUtilsLang = NepaliCalendarUtilsLang.NEPALI
     ) -> str:
         """
