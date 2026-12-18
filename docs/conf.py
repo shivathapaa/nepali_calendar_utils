@@ -18,11 +18,11 @@ def _project_version() -> str:
     Prefers the installed distribution and falls back to pyproject.toml, so a checkout that
     has not installed the package still reports the project's own version.
     """
-    try:
-        from importlib.metadata import version as _dist_version
+    from importlib.metadata import PackageNotFoundError, version as _dist_version
 
+    try:
         return _dist_version("nepali_calendar_utils")
-    except Exception:
+    except PackageNotFoundError:
         import tomllib
 
         pyproject = pathlib.Path(__file__).resolve().parent.parent / "pyproject.toml"
@@ -79,6 +79,8 @@ def linkcode_resolve(domain, info):
     try:
         obj = importlib.import_module(info["module"])
     except Exception:
+        # An import can fail in more ways than ImportError, and any of them should only cost this
+        # object its source link, never the whole build.
         return None
     for part in info["fullname"].split("."):
         obj = getattr(obj, part, None)
