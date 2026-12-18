@@ -31,7 +31,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          # Newer than the 3.11 floor on purpose: current Sphinx releases need Python 3.13 or later.
+          python-version: "3.14"
 
       - name: Install package and docs dependencies
         run: pip install -e ".[docs]"
