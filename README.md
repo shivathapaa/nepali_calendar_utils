@@ -807,8 +807,8 @@ Release notes live on the [releases page](https://github.com/shivathapaa/nepali_
 ## Other platforms and a date picker UI
 
 This package is the **Python** port of the [Nepali Date Picker](https://github.com/shivathapaa/Nepali-Date-Picker)
-calendar core. The same tables are ported to Kotlin, Swift and JavaScript, so conversions match
-across all four, and every other platform ships a ready-made picker UI that this package
+calendar core. The Kotlin, Swift, Flutter and JavaScript packages use the same tables, so conversions
+match across all five, and every other platform ships a ready-made picker UI that this package
 deliberately does not:
 
 | Platform | Guide | Packages |
@@ -816,6 +816,7 @@ deliberately does not:
 | **Python / backend** | This README | [PyPI](https://pypi.org/project/nepali_calendar_utils/) |
 | **Kotlin / Android / KMP** | [main README](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README.md) | `io.github.shivathapaa:nepali-date-picker-ui` (Material3 pickers) and `:nepali-date-picker-core` (engine only) on [Maven Central](https://central.sonatype.com/namespace/io.github.shivathapaa) |
 | **Swift / iOS** | [README-spm.md](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md) | [Nepali-Date-Picker-SPM](https://github.com/shivathapaa/Nepali-Date-Picker-SPM) |
+| **Flutter / Dart** | [README-flutter.md](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-flutter.md) | [`nepali_date_picker_kmp`](https://pub.dev/packages/nepali_date_picker_kmp) (pickers and engine for Android, iOS and the web) |
 | **JavaScript / TypeScript / web** | [README-js.md](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-js.md) | [`@nepali-date-picker/web-component`](https://www.npmjs.com/package/@nepali-date-picker/web-component) (framework-agnostic elements) and [`@nepali-date-picker/core`](https://www.npmjs.com/package/@nepali-date-picker/core) (engine only, the JavaScript counterpart of this package) |
 
 Live demos: the [Compose demo](https://shivathapaa.github.io/Nepali-Date-Picker/) and the
