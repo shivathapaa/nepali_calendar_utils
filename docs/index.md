@@ -1,5 +1,7 @@
 # nepali_calendar_utils
 
+![A Python session converting 31 December 2026 to 16 Poush 2083](https://raw.githubusercontent.com/shivathapaa/nepali_calendar_utils/main/.github/assets/images/nepali_calendar_utils_banner.png)
+
 Utilities for working with Nepali (Bikram Sambat) dates: conversion between the Nepali
 and Gregorian calendars, month details, locale-aware formatting, date arithmetic,
 digit-script localization, ISO 8601 date-times, selectable-date rules, and a

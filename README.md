@@ -1,12 +1,29 @@
 # Nepali Calendar Utilities
 <p align="center">
-  <img src=".github/assets/images/nepali_calendar_utils_banner.png" alt="" width="100%">
+  <img src="https://raw.githubusercontent.com/shivathapaa/nepali_calendar_utils/main/.github/assets/images/nepali_calendar_utils_banner.png" alt="A Python session converting 31 December 2026 to 16 Poush 2083" width="100%">
 </p>
 
 A pure-Python library for working with Nepali (Bikram Sambat) dates: conversion between the Nepali
 and Gregorian calendars, month details, locale-aware formatting, date arithmetic, digit-script
 localization, ISO 8601 date-times, selectable-date rules, and a calendar-event SPI with working-day
 arithmetic. No UI, no runtime dependencies.
+
+```python
+from nepali_calendar_utils import *
+
+date = NepaliDateConverter.convert_english_to_nepali(2026, 12, 31)
+date.year, date.month, date.day_of_month
+# (2083, 9, 16)
+
+NepaliDateConverter.format_nepali_date_by_unicode_pattern("EEEE, MMMM d, yyyy", date)
+# "बिहिबार, पौष १६, २०८३"
+
+NepaliDateConverter.get_nepali_days_in_between(SimpleDate(2083, 9, 16), SimpleDate(2084, 1, 1))
+# 104
+
+add_working_days(SimpleDate(2083, 9, 16), 10, NepaliCalendarPolicy())
+# SimpleDate(year=2083, month=9, day_of_month=28)
+```
 
 <br>
 
