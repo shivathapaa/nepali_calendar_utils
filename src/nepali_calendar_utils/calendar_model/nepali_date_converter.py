@@ -633,6 +633,7 @@ class NepaliDateConverter:
             - `m`: Minutes, no padding (e.g., "5" or "५")
             - `ss`: Seconds, two-digit (e.g., "09" or "०९")
             - `s`: Seconds, no padding (e.g., "9" or "९")
+            - `SSSSS` to `SSSSSSSSS`: Five to nine digits of the fraction of a second (e.g., "123456" for `SSSSSS`)
             - `SSSS`: Four-digit nanosecond precision (e.g., "1234" or "१२३४")
             - `SSS`: Millisecond precision (e.g., "123" or "१२३")
             - `SS`: Two-digit fractional seconds (e.g., "12" or "१२")
@@ -808,6 +809,7 @@ class NepaliDateConverter:
                 - `m`: Minutes, no padding (e.g., "5" or "५")
                 - `ss`: Seconds, two-digit (e.g., "09" or "०९")
                 - `s`: Seconds, no padding (e.g., "9" or "९")
+                - `SSSSS` to `SSSSSSSSS`: Five to nine digits of the fraction of a second (e.g., "123456" for `SSSSSS`)
                 - `SSSS`: Nanosecond precision (four digits, e.g., "1234" or "१२३४")
                 - `SSS`: Milliseconds (e.g., "123" or "१२३")
                 - `SS`: Two-digit fractional seconds (e.g., "12" or "१२")
@@ -888,6 +890,7 @@ class NepaliDateConverter:
             - s: Seconds, no padding (e.g., "9" or "९")
 
         Fractions:
+            - SSSSS to SSSSSSSSS: Five to nine digits of the fraction of a second (e.g., "123456" for SSSSSS)
             - SSSS: Nanosecond precision (4 digits, e.g., "1234" or "१२३४")
             - SSS: Millisecond precision (e.g., "123" or "१२३")
             - SS: Hundredths (e.g., "12" or "१२")

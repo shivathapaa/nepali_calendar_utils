@@ -20,13 +20,15 @@ DATE_FORMAT_TOKENS = (
     "yyyy", "yy", "MMMM", "MMM", "MM", "M", "dd", "d", "D",
     "EEEEE", "EEEE", "E", "ee", "e", "w",
 )
-TIME_FORMAT_TOKENS = (
-    "HH", "H", "hh", "h", "mm", "m", "ss", "s",
-    "SSSS", "SSS", "SS", "S", "a", "A",
-)
 
 # A nanosecond count is a nine-digit fraction of a second, which the S tokens read from the left.
 _NANOSECOND_DIGITS = 9
+# "S" to "SSSSSSSSS": a fraction of a second written to as many digits as the token has letters.
+_FRACTION_TOKENS = tuple("S" * digits for digits in range(1, _NANOSECOND_DIGITS + 1))
+
+TIME_FORMAT_TOKENS = (
+    "HH", "H", "hh", "h", "mm", "m", "ss", "s", "a", "A",
+) + _FRACTION_TOKENS
 
 
 def _token_regex(tokens):
@@ -464,10 +466,6 @@ class NepaliCalendarModel:
 
         # Padded to all nine digits before the S tokens take theirs, so 5 ms reads 005, not 500.
         fraction = str(time.nanosecond).zfill(_NANOSECOND_DIGITS)
-        nano_str = fraction[:1]
-        nano_str2_digit = fraction[:2]
-        nano_str3_digit = fraction[:3]
-        nano_str4_digit = fraction[:4]
         
         calendarModel = NepaliCalendarModel()
 
@@ -487,12 +485,12 @@ class NepaliCalendarModel:
             "m": calendarModel.localize_number(minute, language),
             "ss": calendarModel.localize_number(second2_digit, language),
             "s": calendarModel.localize_number(second, language),
-            "SSSS": calendarModel.localize_number(nano_str4_digit, language),
-            "SSS": calendarModel.localize_number(nano_str3_digit, language),
-            "SS": calendarModel.localize_number(nano_str2_digit, language),
-            "S": calendarModel.localize_number(nano_str, language),
             "a": am_pm_lower,
-            "A": am_pm
+            "A": am_pm,
+            **{
+                token: calendarModel.localize_number(fraction[:len(token)], language)
+                for token in _FRACTION_TOKENS
+            },
         }
 
     @staticmethod

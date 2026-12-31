@@ -113,6 +113,35 @@ class TestUnicodePatternTokens(unittest.TestCase):
                         want, NepaliDateConverter.format_time_by_unicode_pattern(token, time, ENGLISH)
                     )
 
+    def test_fractional_seconds_go_up_to_nine_digits(self):
+        rows = {
+            120_000_000: "120000000",
+            123_456_789: "123456789",
+            5_000: "000005000",
+            0: "000000000",
+        }
+        for nanosecond, digits in rows.items():
+            time = SimpleTime(14, 45, 15, nanosecond)
+            for length in range(1, 10):
+                with self.subTest(nanosecond=nanosecond, length=length):
+                    self.assertEqual(
+                        digits[:length],
+                        NepaliDateConverter.format_time_by_unicode_pattern("S" * length, time),
+                    )
+
+    def test_microseconds_read_the_same_inside_a_longer_pattern(self):
+        time = SimpleTime(14, 45, 15, 120_000_000)
+        self.assertEqual(
+            "14:45:15.120000",
+            NepaliDateConverter.format_time_by_unicode_pattern("HH:mm:ss.SSSSSS", time),
+        )
+        self.assertEqual(
+            "१४:४५:१५.१२००००",
+            NepaliDateConverter.format_time_by_unicode_pattern(
+                "HH:mm:ss.SSSSSS", time, NepaliCalendarUtilsLang.NEPALI
+            ),
+        )
+
     def test_fractional_seconds_keep_their_leading_zeros_in_devanagari(self):
         time = SimpleTime(hour=14, minute=45, second=15, nanosecond=5_000_000)
         self.assertEqual(

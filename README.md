@@ -460,7 +460,7 @@ Supported placeholders:
 | Weekday | `EEEE` (full), `E` (medium), `EEEEE` (shortest), `ee` (02), `e` (2) |
 | Hour | `HH` / `H` (24-hour), `hh` / `h` (12-hour) |
 | Minute, second | `mm` / `m`, `ss` / `s` |
-| Fractional second | `SSSS`, `SSS`, `SS`, `S` |
+| Fractional second | `S` to `SSSSSSSSS`, one to nine digits |
 | Period | `A` (`PM`), `a` (`pm`). Both render the localized period in Nepali (`दिउँसो`) |
 
 Month and weekday names follow `language`; so do the digits, which render in Devanagari for
